@@ -16,23 +16,37 @@ dp = Dispatcher()
 @dp.message(Command("start"))
 async def cmd_start(message: types.Message):
     keyboard = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="🎮 Играть", web_app=WebAppInfo(url=WEBAPP_URL))]
+        [InlineKeyboardButton(text="⚔️ Начать игру", web_app=WebAppInfo(url=WEBAPP_URL))]
     ])
     await message.answer(
-        "👋 Добро пожаловать в \"Библейскую хронологию\"!\n\n"
-        "Расположите события в правильном порядке.\n\n"
+        "☥ *От Адама до Иисуса*\n\n"
+        "Проверьте свои знания библейской хронологии!\n\n"
+        "📜 *Правила:*\n"
+        "• Расположите 30 событий в правильном порядке\n"
+        "• У вас 5 жизней\n"
+        "• Достигните уровня Библеиста!\n\n"
         "Нажмите кнопку, чтобы начать:",
-        reply_markup=keyboard
+        reply_markup=keyboard,
+        parse_mode="Markdown"
     )
 
 @dp.message(Command("help"))
 async def cmd_help(message: types.Message):
     await message.answer(
-        "📖 Как играть:\n"
-        "1. Нажмите \"Играть\"\n"
-        "2. Перетащите события в правильный порядок\n"
-        "3. Нажмите \"Проверить\"\n\n"
-        "/start - начать игру"
+        "📖 *Как играть:*\n\n"
+        "1. Нажмите «Начать игру»\n"
+        "2. Читайте подсказки к событиям\n"
+        "3. Нажимайте на позицию на таймлайне\n"
+        "4. Не ошибайтесь — у вас только 5 жизней!\n\n"
+        "🏆 *Уровни:*\n"
+        "• Адам и Ева (0-5)\n"
+        "• Падший ангел (6-10)\n"
+        "• Ангел (11-15)\n"
+        "• Архангел (16-20)\n"
+        "• Серафим и херувим (21-25)\n"
+        "• Библеист (26-30)\n\n"
+        "/start - начать игру",
+        parse_mode="Markdown"
     )
 
 async def main():
