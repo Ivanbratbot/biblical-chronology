@@ -3,28 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Библейская хронология</title>
+    <title>От Адама до Иисуса</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Библейская хронология</h1>
-        <p class="instruction">Расположите события в правильном хронологическом порядке</p>
-        
-        <div id="game-area">
-            <ul id="events-list" class="sortable-list"></ul>
+    <div class="game-container">
+        <!-- Стартовый экран -->
+        <div id="start-screen" class="screen active">
+            <div class="ornament top"></div>
+            <h1>От Адама до Иисуса</h1>
+            <p class="subtitle">Проверьте свои знания библейских событий</p>
+            <div class="rules">
+                <h2>Правила</h2>
+                <ul>
+                    <li>Вам будут показаны 30 библейских событий в случайном порядке</li>
+                    <li>Расположите их в правильной хронологической последовательности на временной шкале</li>
+                    <li>После пятой ошибки игра заканчивается</li>
+                </ul>
+            </div>
+            <button id="start-btn" class="ancient-btn">Начать игру</button>
+            <div class="ornament bottom"></div>
         </div>
 
-        <div class="controls">
-            <button id="check-btn" class="btn btn-primary">Проверить</button>
-            <button id="reset-btn" class="btn btn-secondary">Сбросить</button>
+        <!-- Игровой экран -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="round-info">Событие <span id="current-round">1</span> из 30</div>
+                <div class="lives-info">Жизни: <span id="lives">❤️❤️❤️❤️❤️</span></div>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    <div id="placed-events" class="placed-events"></div>
+                </div>
+            </div>
+
+            <div class="current-event">
+                <div class="event-card">
+                    <div class="event-number">Событие <span id="event-number">1</span></div>
+                    <h3 id="event-title">Название события</h3>
+                    <p class="event-hint" id="event-hint">Подсказка</p>
+                </div>
+            </div>
+
+            <div class="placement-slots">
+                <p class="instruction">Нажмите на позицию, куда нужно поместить событие:</p>
+                <div id="slots-container" class="slots"></div>
+            </div>
         </div>
 
-        <div id="result" class="result hidden"></div>
+        <!-- Экран результата -->
+        <div id="result-screen" class="screen">
+            <div class="ornament top"></div>
+            <h2>Игра окончена!</h2>
+            <div class="result-stats">
+                <div class="stat">
+                    <div class="stat-label">Вы продержались</div>
+                    <div class="stat-value"><span id="rounds-survived">0</span> раундов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Ваш уровень</div>
+                    <div class="stat-value level" id="player-level">Адам и Ева</div>
+                </div>
+            </div>
+            <div class="result-buttons">
+                <button id="retry-btn" class="ancient-btn">Пройти ещё раз</button>
+                <button id="perfect-btn" class="ancient-btn secondary">Пройти без ошибок</button>
+            </div>
+            <div class="ornament bottom"></div>
+        </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
